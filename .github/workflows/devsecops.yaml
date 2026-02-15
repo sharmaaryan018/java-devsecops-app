@@ -20,7 +20,7 @@ jobs:
         run: mvn clean install
 
       - name: OWASP Dependency Check
-        run: mvn org.owasp:dependency-check-maven:check
+        run: mvn org.owasp:dependency-check-maven:check -DnvdApiKey=${{ secrets.NVD_API_KEY }}
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
